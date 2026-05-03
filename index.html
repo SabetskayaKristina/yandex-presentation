@@ -16,7 +16,7 @@
     body{font-family:'Montserrat',system-ui,sans-serif;background:#000;overflow:hidden;height:100vh;display:flex;flex-direction:column}
 
     /* === PROTECTED: Slide Transition Engine === */
-    .slide{opacity:0;transform:translateX(60px);transition:all .5s cubic-bezier(.4,0,.2,1);pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px}
+    .slide{opacity:0;transform:translateX(60px);transition:all .5s cubic-bezier(.4,0,.2,1);pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
     .slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
     .slide.prev{opacity:0;transform:translateX(-60px)}
 
@@ -38,6 +38,75 @@
     .ya-p{font-size:13.5px;color:#6B6B6B;line-height:1.5}
     .ya-foot{display:flex;align-items:center;justify-content:space-between;margin-top:32px;padding-top:18px;border-top:1px solid #ECECEC;font-size:12px;color:#9A9A9A;font-weight:500}
     .ya-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF0000;margin-right:8px}
+
+    /* === Responsive: Tablet === */
+    @media (max-width:1024px){
+      .slide{padding:32px 28px}
+      .ya-title{font-size:42px}
+      .ya-sub{font-size:16px}
+      .ya-grid-4{grid-template-columns:repeat(2,1fr)}
+    }
+
+    /* === Responsive: Mobile === */
+    @media (max-width:768px){
+      .slide{padding:20px 16px;align-items:flex-start;padding-top:24px;padding-bottom:24px}
+      .ya-wrap{height:auto;min-height:100%;justify-content:flex-start}
+      .ya-title{font-size:30px;margin:14px 0 10px;line-height:1.1}
+      .ya-sub{font-size:14px;line-height:1.5}
+      .ya-tag{font-size:11px;padding:5px 10px}
+      .ya-num{font-size:11px}
+      .ya-card,.ya-card-dark{padding:16px;border-radius:14px}
+      .ya-icon-box{width:36px;height:36px;font-size:15px;margin-bottom:10px;border-radius:10px}
+      .ya-h{font-size:15px}
+      .ya-p{font-size:12.5px}
+      .ya-grid-2,.ya-grid-3,.ya-grid-4{grid-template-columns:1fr;gap:10px;margin-top:18px}
+      .ya-foot{margin-top:20px;padding-top:14px;font-size:11px;flex-wrap:wrap;gap:6px}
+      .bar{padding:8px 10px;gap:4px;flex-wrap:wrap}
+      .btn{padding:5px 10px;font-size:12px;height:1.8rem}
+      .counter{font-size:12px;min-width:36px;margin:0 4px}
+      .xmenu{min-width:180px}
+      .toast{top:10px;right:10px;left:10px;max-width:none;font-size:12px;padding:10px 14px}
+    }
+
+    /* === Responsive: Small mobile === */
+    @media (max-width:480px){
+      .slide{padding:16px 12px}
+      .ya-title{font-size:24px;letter-spacing:-.02em}
+      .ya-sub{font-size:13px}
+      .btn span,.btn{font-size:11px}
+    }
+
+    /* === Slide-specific responsive overrides === */
+    @media (max-width:768px){
+      /* Slide 1 title */
+      .slide[data-slide="0"] h1{font-size:38px !important;line-height:1.05 !important}
+      .slide[data-slide="0"] [style*="font-size:19px"]{font-size:14px !important}
+      .slide[data-slide="0"] [style*="gap:32px"]{flex-direction:column !important;gap:8px !important;margin-top:24px !important;font-size:12px !important}
+      .slide[data-slide="0"] [style*="font-size:88px"]{font-size:38px !important}
+
+      /* Slide 3 colors grid */
+      .slide[data-slide="2"] [style*="grid-template-columns:1.2fr 1fr 1fr"]{grid-template-columns:1fr !important;gap:10px !important}
+      .slide[data-slide="2"] [style*="min-height:220px"]{min-height:auto !important;padding:18px !important}
+      .slide[data-slide="2"] [style*="font-size:36px"]{font-size:26px !important}
+      .slide[data-slide="2"] [style*="font-size:54px"]{font-size:40px !important}
+
+      /* Slide 6 program */
+      .slide[data-slide="5"] [style*="grid-template-columns:1.1fr 1fr"]{grid-template-columns:1fr !important;gap:12px !important}
+
+      /* Slide 7 hero character */
+      .slide[data-slide="6"] [style*="grid-template-columns:1fr 1.3fr"]{grid-template-columns:1fr !important;gap:14px !important}
+
+      /* Slide 8 icon system */
+      .slide[data-slide="7"] [style*="grid-template-columns:1.1fr 1fr"]{grid-template-columns:1fr !important;gap:14px !important}
+
+      /* Slide 10 CTA */
+      .slide[data-slide="9"] [style*="grid-template-columns:1.4fr 1fr"]{grid-template-columns:1fr !important;gap:24px !important}
+      .slide[data-slide="9"] h2{font-size:34px !important}
+      .slide[data-slide="9"] [style*="font-size:18px"]{font-size:14px !important}
+      .slide[data-slide="9"] [style*="width:220px;height:220px"]{width:160px !important;height:160px !important}
+      .slide[data-slide="9"] [style*="font-size:14px;font-weight:500;font-family"]{font-size:11px !important;word-break:break-all}
+      .slide[data-slide="9"] [style*="gap:32px;color:rgba(255,255,255,.5)"]{flex-wrap:wrap;gap:12px !important;font-size:12px !important}
+    }
 
     /* === PROTECTED: UI Controls === */
     .btn{display:flex;align-items:center;gap:6px;padding:6px 14px;border:none;border-radius:980px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);font-size:13px;cursor:pointer;transition:all .2s;font:inherit;height:2rem;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
